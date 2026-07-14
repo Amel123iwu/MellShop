@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>MellShop - Kerudung Modern</title>
+	<meta name="description" content="MellShop menyediakan kerudung modern dan elegan dengan berbagai pilihan bahan, motif, dan metode pembayaran.">
+	<meta name="keywords" content="kerudung, hijab modern, pashmina, segi empat, hijab instan, toko online, fashion muslimah">
+	<meta name="author" content="MellShop">
+	<meta property="og:title" content="MellShop - Kerudung Modern">
+	<meta property="og:description" content="Temukan koleksi kerudung modern dan elegan untuk berbagai gaya.">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=MellShop">
+	<meta property="og:url" content="https://example.com">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="MellShop - Kerudung Modern">
+	<meta name="twitter:description" content="Koleksi kerudung modern untuk gaya yang lebih percaya diri.">
+	<meta name="twitter:image" content="https://via.placeholder.com/1200x630.png?text=MellShop">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff6fb8'/%3E%3Ctext x='8' y='11' font-size='10' text-anchor='middle' fill='%23111'%3EAM%3C/text%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-000000-00"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'UA-000000-00');
+		// Analytics dummy:
+		// Bounce Rate = persentase pengguna yang meninggalkan halaman tanpa interaksi.
+		// Conversion Rate = persentase pengunjung yang menyelesaikan checkout.
+		// Visitor = jumlah kunjungan unik selama sesi.
+		// Revenue = estimasi total pendapatan dari pesanan.
+	</script>
+</head>
+<body>
+	<header>
+		<div class="brand">
+			<div class="logo">M</div>
+			<div>
+				<h1>MellShop</h1>
+				<div class="hero-subtitle">Kerudung modern & elegan</div>
+			</div>
+		</div>
+		<div class="search"><input id="search" placeholder="Cari kerudung, warna, motif..." /></div>
+		<div class="actions">
+			<button class="btn ghost" id="adminToggle" type="button">Admin</button>
+			<button class="cart" id="cartToggle" title="Keranjang" type="button">
+				<svg class="cart-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6h15l-1.5 9h-13z" stroke-width="1.2"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+				<div class="badge" id="cartCount">0</div>
+			</button>
+		</div>
+	</header>
+	<main>
+		<section class="hero">
+			<div class="intro">
+				<h2>Kerudung Pilihan — 10 Produk Baru</h2>
+				<p>Temukan kerudung yang nyaman, modern, dan cocok untuk berbagai suasana. Klik "Tambah" untuk memasukkan ke keranjang.</p>
+				<div class="filters">
+					<button data-filter="all">Semua</button>
+					<button data-filter="pashmina">Pashmina</button>
+					<button data-filter="segiempat">Segi Empat</button>
+					<button data-filter="instan">Instan</button>
+				</div>
+			</div>
+			<div class="hero-media">
+				<img class="hero-image" src="https://kol.id/jb-image/Hamidah_Rachmayanti1.png" alt="hijab" onerror="this.onerror=null;this.src='https://via.placeholder.com/800x600?text=Hijab';" />
+			</div>
+		</section>
+
+		<section class="grid" id="productGrid">
+			<!-- products injected by JS -->
+		</section>
+	</main>
+	<div class="cart-overlay" id="cartOverlay"></div>
+	<div class="cart-panel" id="cartPanel" aria-hidden="true">
+		<div class="cart-panel-header">
+			<div>
+				<h3>Keranjang Belanja</h3>
+				<div class="cart-tabs">
+					<button class="cart-tab active" data-tab="items" type="button">Keranjang</button>
+					<button class="cart-tab" data-tab="payment" type="button">Pembayaran</button>
+				</div>
+			</div>
+			<button class="cart-close" id="cartClose" type="button">×</button>
+		</div>
+		<div class="cart-panel-content">
+			<div class="cart-page cart-page--items active" id="cartPageItems">
+				<div class="cart-items" id="cartItems"></div>
+			</div>
+			<div class="cart-page cart-page--payment" id="cartPagePayment">
+				<div class="cart-payment">
+					<label for="paymentSelect">Metode Pembayaran</label>
+					<select id="paymentSelect">
+						<option value="GoPay" data-account="0812-3456-7890">GoPay</option>
+						<option value="Dana" data-account="0813-4567-8901">Dana</option>
+						<option value="OVO" data-account="0896-1234-5678">OVO</option>
+						<option value="Bank BCA" data-account="123-456-7890">Bank BCA</option>
+						<option value="Bank Mandiri" data-account="987-654-3210">Bank Mandiri</option>
+					</select>
+					<div class="payment-note" id="paymentNote">Pilih metode pembayaran untuk melihat nomor rekening/akun.</div>
+				</div>
+			</div>
+		</div>
+		<div class="cart-panel-footer">
+			<div class="cart-total">Total: <strong id="cartTotal">Rp 0</strong></div>
+			<button class="btn primary full" id="checkoutBtn" type="button">Checkout</button>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="siteModalOverlay"></div>
+	<div class="site-modal" id="siteModal" role="dialog" aria-modal="true" aria-labelledby="siteModalTitle">
+		<div class="site-modal-header">
+			<h3 id="siteModalTitle">Info Penting</h3>
+			<button class="site-modal-close" id="siteModalClose" type="button">×</button>
+		</div>
+		<div class="site-modal-body">
+			<p>Selamat datang di MellShop! Jangan lupa cek promo terbaru dan gunakan menu keranjang untuk melihat metode pembayaran.</p>
+		</div>
+		<div class="site-modal-actions">
+			<button class="btn primary full" id="siteModalOk" type="button">Tutup</button>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="productModalOverlay"></div>
+	<div class="site-modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+		<div class="site-modal-header">
+			<h3 id="productModalTitle">Detail Produk</h3>
+			<button class="site-modal-close" id="productModalClose" type="button">×</button>
+		</div>
+		<div class="site-modal-body product-modal-body">
+			<div class="product-preview">
+				<img id="productModalImage" src="" alt="" />
+			</div>
+			<div class="product-info">
+				<div class="product-label">Kategori <span id="productModalCategory"></span></div>
+				<h3 id="productModalName"></h3>
+				<p id="productModalDescription">Deskripsi produk akan muncul di sini.</p>
+				<div class="product-meta">
+					<span class="price" id="productModalPrice"></span>
+					<span class="stock" id="productModalStock"></span>
+				</div>
+			</div>
+		</div>
+		<div class="site-modal-actions">
+			<button class="btn primary full" id="productModalAddBtn" type="button">Tambah ke Keranjang</button>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="checkoutModalOverlay"></div>
+	<div class="site-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+		<div class="site-modal-header">
+			<h3 id="checkoutModalTitle">Checkout Berhasil</h3>
+			<button class="site-modal-close" id="checkoutModalClose" type="button">×</button>
+		</div>
+		<div class="site-modal-body" id="checkoutModalBody">
+			<p>Terima kasih, pesanan Anda telah dikonfirmasi. Berikut ringkasan pembayaran:</p>
+			<ul class="checkout-summary" id="checkoutSummary"></ul>
+			<div class="checkout-proof-wrapper">
+				<div class="checkout-checkmark" aria-hidden="true">✓</div>
+				<p class="checkout-proof" id="checkoutProof"></p>
+			</div>
+		</div>
+		<div class="site-modal-actions">
+			<button class="btn primary full" id="checkoutModalOk" type="button">Selesai</button>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="adminOverlay"></div>
+	<div class="site-modal admin-modal" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+		<div class="site-modal-header">
+			<h3 id="adminLoginTitle">Login Admin</h3>
+			<button class="site-modal-close" id="adminLoginClose" type="button">×</button>
+		</div>
+		<div class="site-modal-body">
+			<p>Masuk sebagai admin untuk mengelola produk, kategori, pesanan, dan laporan.</p>
+			<form id="adminLoginForm">
+				<label>Username<input id="adminUsername" type="text" placeholder="admin" required></label>
+				<label>Password<input id="adminPassword" type="password" placeholder="••••••••" required></label>
+				<div class="admin-login-help" id="adminLoginHelp"></div>
+			</form>
+		</div>
+		<div class="site-modal-actions">
+			<button class="btn primary full" id="adminLoginSubmit" type="button">Masuk</button>
+		</div>
+	</div>
+
+	<section class="admin-panel" id="adminPanel" aria-hidden="true">
+		<aside class="admin-sidebar">
+			<div class="admin-brand">
+				<div class="logo">M</div>
+				<div>
+					<h2>Admin MellShop</h2>
+					<p>Simulasi panel frontend</p>
+				</div>
+			</div>
+			<nav class="admin-nav" aria-label="Menu admin">
+				<button class="admin-nav-item active" data-admin-section="dashboard" type="button">Dashboard</button>
+				<button class="admin-nav-item" data-admin-section="products" type="button">Produk</button>
+				<button class="admin-nav-item" data-admin-section="categories" type="button">Kategori</button>
+				<button class="admin-nav-item" data-admin-section="orders" type="button">Pesanan</button>
+				<button class="admin-nav-item" data-admin-section="customers" type="button">Pelanggan</button>
+				<button class="admin-nav-item" data-admin-section="reports" type="button">Laporan</button>
+				<button class="admin-nav-item" data-admin-section="settings" type="button">Pengaturan</button>
+			</nav>
+			<button class="btn ghost admin-logout" id="adminLogout" type="button">Logout Admin</button>
+		</aside>
+		<main class="admin-main">
+			<section class="admin-section active" id="adminDashboardSection">
+				<div class="admin-header"><h2>Dashboard</h2><p>Statistik dummy dan rangkuman penjualan.</p></div>
+				<div class="admin-stats">
+					<article class="admin-card"><span>Total Produk</span><strong id="statProducts">0</strong></article>
+					<article class="admin-card"><span>Total Pesanan</span><strong id="statOrders">0</strong></article>
+					<article class="admin-card"><span>Total Pelanggan</span><strong id="statCustomers">0</strong></article>
+					<article class="admin-card"><span>Total Penjualan</span><strong id="statRevenue">Rp 0</strong></article>
+				</div>
+				<div class="admin-chart-card">
+					<div class="admin-card-title"><h3>Grafik Penjualan</h3></div>
+					<canvas id="salesChart" width="720" height="300" aria-label="Grafik penjualan" role="img"></canvas>
+				</div>
+			</section>
+			<section class="admin-section" id="adminProductsSection">
+				<div class="admin-header"><h2>Produk</h2><p>Tambah, edit, dan hapus produk dengan simpan ke LocalStorage.</p></div>
+				<button class="btn primary" id="adminAddProductBtn" type="button">Tambah Produk</button>
+				<div class="admin-form-wrapper hidden" id="adminProductFormWrapper">
+					<form id="adminProductForm">
+						<div class="form-row">
+							<label>Nama Produk<input id="productName" type="text" required></label>
+							<label>Harga<input id="productPrice" type="number" min="0" required></label>
+						</div>
+						<div class="form-row">
+							<label>Kategori<select id="productCategory"></select></label>
+							<label>URL Gambar<input id="productImageUrl" type="url" placeholder="https://..." ></label>
+						</div>
+						<div class="form-row">
+							<label>Upload Gambar<input id="productImageFile" type="file" accept="image/*"></label>
+							<label>Stok<input id="productStock" type="number" min="0" value="10"></label>
+						</div>
+						<div class="admin-form-actions">
+							<button class="btn primary" type="submit" id="saveProductBtn">Simpan Produk</button>
+							<button class="btn ghost" type="button" id="cancelProductBtn">Batal</button>
+						</div>
+						<input type="hidden" id="productIdInput" value="">
+					</form>
+				</div>
+				<div class="admin-list" id="adminProductList"></div>
+			</section>
+			<section class="admin-section" id="adminCategoriesSection">
+				<div class="admin-header"><h2>Kategori</h2><p>Tambah atau kelola kategori produk.</p></div>
+				<form id="adminCategoryForm" class="admin-small-form">
+					<label>Nama Kategori<input id="categoryName" type="text" required></label>
+					<div class="admin-form-actions">
+						<button class="btn primary" type="submit">Simpan Kategori</button>
+					</div>
+				</form>
+				<ul class="admin-category-list" id="adminCategoryList"></ul>
+			</section>
+			<section class="admin-section" id="adminOrdersSection">
+				<div class="admin-header"><h2>Pesanan</h2><p>Ubah status pesanan dan lihat daftar pesanan dummy.</p></div>
+				<div class="admin-table-wrap">
+					<table class="admin-table">
+						<thead><tr><th>ID</th><th>Pelanggan</th><th>Status</th><th>Total</th><th>Metode</th><th>Tanggal</th></tr></thead>
+						<tbody id="adminOrderTable"></tbody>
+					</table>
+				</div>
+			</section>
+			<section class="admin-section" id="adminCustomersSection">
+				<div class="admin-header"><h2>Pelanggan</h2><p>Daftar pelanggan dummy dan ringkasan kunjungan.</p></div>
+				<div class="admin-customers-grid">
+					<article class="admin-card"><span>Total Pelanggan</span><strong id="customerCount">0</strong></article>
+					<article class="admin-card"><span>Visitor</span><strong id="visitorCount">0</strong></article>
+					<article class="admin-card"><span>Bounce Rate</span><strong id="bounceRate">35%</strong></article>
+					<article class="admin-card"><span>Conversion Rate</span><strong id="conversionRate">8%</strong></article>
+				</div>
+				<div class="admin-table-wrap">
+					<table class="admin-table">
+						<thead><tr><th>Nama</th><th>Email</th><th>Terakhir Pesan</th></tr></thead>
+						<tbody id="adminCustomerTable"></tbody>
+					</table>
+				</div>
+			</section>
+			<section class="admin-section" id="adminReportsSection">
+				<div class="admin-header"><h2>Laporan</h2><p>Analitik penjualan dan rekomendasi bisnis.</p></div>
+				<div class="admin-report-text">
+					<p>Fitur ini menampilkan ringkasan metrik dummy yang dapat digunakan untuk evaluasi performa.</p>
+					<ul>
+						<li>Bounce Rate: idealnya rendah, berarti pengunjung betah di halaman.</li>
+						<li>Conversion Rate: targetkan kenaikan dengan CTA yang jelas dan proses checkout ringan.</li>
+						<li>Visitor: jumlah pengunjung unik yang terpantau pada dashboard.</li>
+						<li>Revenue: total nilai transaksi berdasarkan pesanan.</li>
+					</ul>
+				</div>
+			</section>
+			<section class="admin-section" id="adminSettingsSection">
+				<div class="admin-header"><h2>Pengaturan</h2><p>Pengaturan dummy, termasuk reset data lokal.</p></div>
+				<div class="admin-settings-panel">
+					<button class="btn ghost" id="resetLocalDataBtn" type="button">Reset LocalStorage</button>
+				</div>
+			</section>
+		</main>
+	</section>
+
+	<footer>© 2026 MellShop — Semua hak cipta dilindungi</footer>
+
+	<a class="whatsapp-contact" href="https://wa.me/62882001912955?text=Halo%20MellShop%2C%20saya%20ingin%20bertanya%20tentang%20produk" target="_blank" rel="noopener noreferrer">
+		<span>Chat WhatsApp</span>
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.1-.472-.149-.672.15-.198.297-.768.967-.942 1.165-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.654-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.1-.198.05-.372-.025-.521-.075-.149-.672-1.611-.921-2.206-.242-.579-.487-.5-.672-.51-.173-.007-.372-.009-.571-.009-.198 0-.52.074-.792.372-.273.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.1 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.007-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#fff"/><path d="M12.001 2.003C6.478 2.003 2 6.482 2 12.005c0 2.113.633 4.126 1.83 5.796L2 22l4.384-1.155a9.94 9.94 0 0 0 5.617 1.53h.001c5.524 0 10.002-4.478 10.002-10.001 0-5.524-4.478-10.001-10.003-10.001zm0 18.262c-1.788 0-3.46-.496-4.89-1.353l-.35-.208-2.608.687.7-2.54-.226-.374A8.013 8.013 0 0 1 3.999 12.005C3.999 7.589 7.586 3.999 12.001 3.999c4.414 0 8.001 3.59 8.001 8.006 0 4.414-3.587 8.006-8.001 8.006z" fill="#fff"/></svg>
+	</a>
+
+	<script src="script.js"></script>
+</body>
+</html>
